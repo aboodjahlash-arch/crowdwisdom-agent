@@ -1,0 +1,78 @@
+2026-04-23 13:49:12,918 [INFO] agents.agent4_learning: Optimized config from 0 previous runs
+2026-04-23 13:49:12,927 [ERROR] main: Agent 1 failed: No module named 'agents.agent1_research'
+Traceback (most recent call last):
+  File "C:\Users\Shafntry\crowdwisdom-agent\main.py", line 79, in run_all_agents
+    from agents.agent1_research import run_competitor_research
+ModuleNotFoundError: No module named 'agents.agent1_research'
+2026-04-23 13:49:12,950 [INFO] agents.agent2_report: === Agent 2: Starting Report Generation ===
+2026-04-23 13:49:12,950 [INFO] agents.agent2_report: Generating executive summary...
+2026-04-23 13:49:12,951 [INFO] tools.llm_client: Calling LLM with model: meta-llama/llama-3.3-8b-instruct:free
+2026-04-23 13:49:14,054 [ERROR] tools.llm_client: LLM call failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-04-23 13:49:14,059 [ERROR] main: Agent 2 failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+Traceback (most recent call last):
+  File "C:\Users\Shafntry\crowdwisdom-agent\main.py", line 116, in run_all_agents
+    report = run_report_generation(all_results["research_data"])
+  File "C:\Users\Shafntry\crowdwisdom-agent\agents\agent2_report.py", line 132, in run_report_generation
+    exec_summary = generate_executive_summary(research_data)
+  File "C:\Users\Shafntry\crowdwisdom-agent\agents\agent2_report.py", line 38, in generate_executive_summary
+    return call_llm(prompt)
+  File "C:\Users\Shafntry\crowdwisdom-agent\tools\llm_client.py", line 32, in call_llm
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Shafntry\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\models.py", line 1028, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-04-23 13:49:14,859 [INFO] agents.agent3_reddit: === Agent 3: Starting Reddit Pain Finder ===
+2026-04-23 13:49:14,860 [INFO] agents.agent3_reddit: Searching Reddit for: prediction markets trading
+2026-04-23 13:49:14,861 [INFO] tools.apify_scraper: Reddit search: prediction markets trading
+2026-04-23 13:49:37,537 [INFO] tools.apify_scraper: Found 9 Reddit posts
+2026-04-23 13:49:37,538 [INFO] agents.agent3_reddit: Searching Reddit for: crowd wisdom investing
+2026-04-23 13:49:37,542 [INFO] tools.apify_scraper: Reddit search: crowd wisdom investing
+2026-04-23 13:50:30,873 [INFO] tools.apify_scraper: Found 10 Reddit posts
+2026-04-23 13:50:30,873 [INFO] agents.agent3_reddit: Searching Reddit for: event contracts trading
+2026-04-23 13:50:30,874 [INFO] tools.apify_scraper: Reddit search: event contracts trading
+2026-04-23 13:51:20,517 [INFO] tools.apify_scraper: Found 10 Reddit posts
+2026-04-23 13:51:20,518 [INFO] agents.agent3_reddit: Searching Reddit for: prediction market platform
+2026-04-23 13:51:20,525 [INFO] tools.apify_scraper: Reddit search: prediction market platform
+2026-04-23 13:51:42,022 [INFO] tools.apify_scraper: Found 8 Reddit posts
+2026-04-23 13:51:42,036 [INFO] agents.agent3_reddit: Searching Reddit for: forecast trading
+2026-04-23 13:51:42,037 [INFO] tools.apify_scraper: Reddit search: forecast trading
+2026-04-23 13:52:17,072 [INFO] tools.apify_scraper: Found 10 Reddit posts
+2026-04-23 13:52:17,073 [INFO] agents.agent3_reddit: Total unique posts found: 47
+2026-04-23 13:52:17,075 [INFO] tools.llm_client: Calling LLM with model: meta-llama/llama-3.3-8b-instruct:free
+2026-04-23 13:52:18,248 [ERROR] tools.llm_client: LLM call failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-04-23 13:52:18,250 [ERROR] agents.agent3_reddit: Scoring failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-04-23 13:52:18,260 [INFO] agents.agent3_reddit: Drafting reply for: Trump Trade War Update: Firm Predicts 'Empty Shelves' And Re...
+2026-04-23 13:52:18,262 [INFO] tools.llm_client: Calling LLM with model: meta-llama/llama-3.3-8b-instruct:free
+2026-04-23 13:52:19,237 [ERROR] tools.llm_client: LLM call failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-04-23 13:52:19,239 [WARNING] agents.agent3_reddit: Reply draft failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-04-23 13:52:19,260 [INFO] agents.agent3_reddit: Drafting reply for: ...
+2026-04-23 13:52:19,261 [INFO] tools.llm_client: Calling LLM with model: meta-llama/llama-3.3-8b-instruct:free
+2026-04-23 13:52:20,234 [ERROR] tools.llm_client: LLM call failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-04-23 13:52:20,235 [WARNING] agents.agent3_reddit: Reply draft failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-04-23 13:52:20,242 [INFO] agents.agent3_reddit: Drafting reply for: ...
+2026-04-23 13:52:20,243 [INFO] tools.llm_client: Calling LLM with model: meta-llama/llama-3.3-8b-instruct:free
+2026-04-23 13:52:21,935 [ERROR] tools.llm_client: LLM call failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-04-23 13:52:21,935 [WARNING] agents.agent3_reddit: Reply draft failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-04-23 13:52:21,940 [INFO] agents.agent3_reddit: Drafting reply for: ...
+2026-04-23 13:52:21,948 [INFO] tools.llm_client: Calling LLM with model: meta-llama/llama-3.3-8b-instruct:free
+2026-04-23 13:52:24,106 [ERROR] tools.llm_client: LLM call failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-04-23 13:52:24,107 [WARNING] agents.agent3_reddit: Reply draft failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-04-23 13:52:24,120 [INFO] agents.agent3_reddit: Drafting reply for: ...
+2026-04-23 13:52:24,121 [INFO] tools.llm_client: Calling LLM with model: meta-llama/llama-3.3-8b-instruct:free
+2026-04-23 13:52:25,302 [ERROR] tools.llm_client: LLM call failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-04-23 13:52:25,314 [WARNING] agents.agent3_reddit: Reply draft failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-04-23 13:52:25,326 [INFO] agents.agent3_reddit: Reddit drafts saved to: outputs/reddit_drafts_20260423_135225.json
+2026-04-23 13:52:25,356 [INFO] agents.agent3_reddit: === Agent 3: Done. 5 reply drafts created ===
+2026-04-23 13:52:25,510 [INFO] agents.agent4_learning: === Agent 4: Starting Closed Learning Loop ===
+2026-04-23 13:52:25,510 [INFO] agents.agent4_learning: Previous runs: 0
+2026-04-23 13:52:25,511 [INFO] agents.agent4_learning: Reflecting on current run...
+2026-04-23 13:52:25,512 [INFO] tools.llm_client: Calling LLM with model: meta-llama/llama-3.3-8b-instruct:free
+2026-04-23 13:52:26,502 [ERROR] tools.llm_client: LLM call failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-04-23 13:52:26,502 [WARNING] agents.agent4_learning: Reflection failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-04-23 13:52:26,509 [INFO] agents.agent4_learning: Key insight: Need more data
+2026-04-23 13:52:26,519 [INFO] agents.agent4_learning: Better keywords for next run: []
+2026-04-23 13:52:26,527 [INFO] agents.agent4_learning: Memory saved. Total runs: 1
+2026-04-23 13:52:26,534 [INFO] agents.agent4_learning: Optimized config from 1 previous runs
+2026-04-23 13:52:26,534 [INFO] agents.agent4_learning: === Agent 4: Learning Loop Complete ===
+2026-04-23 13:52:26,535 [INFO] agents.agent4_learning: Next run will use 5 optimized keywords
